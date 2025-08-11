@@ -1,26 +1,24 @@
 import { useState } from 'react'
 import './App.css'
+import { Link, Route, Routes } from 'react-router-dom';
+import PostsPage from './assets/pages/PostsPage';
+import PostPage from './assets/pages/PostPage';
 
 function App() {
 
-  const HomePage = () => <h2>Home Page</h2>;
-  const AboutPage = () => <h2>About Page</h2>;
-  const ContactPage = () => <h2>Contact Page</h2>;
   const NotFoundPage = () => <h2>404 - Page Not Found</h2>;
 
   return (
     <div>
       <nav>
-        <ul>
+        <ul style={{listStyle:'none'}}>
           <li><Link to="/blog">Blog</Link></li>
-          <li><Link to="/about">About</Link></li>
-          <li><Link to="/contact">Contact</Link></li>
         </ul>
       </nav>
       <Routes>
+        <Route path="/" element={<PostsPage />} />
         <Route path="/blog" element={<PostsPage />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/blog/:postSlug" element={<PostPage />} />
         <Route path="*" element={<NotFoundPage />} /> {/* Fallback for unmatched routes */}
       </Routes>
     </div>
